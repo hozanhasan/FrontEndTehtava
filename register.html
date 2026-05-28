@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=devce-width, initial-scale=1.0">
+   <title> Etusivu</title>
+
+   <link rel="stylesheet" herf="style.css">
+</head>
+        
+<body>
+    <div class="container">
+        <h1>Registeröidy</h1>
+        <input type="text" id="firstname" placeholder="Etunimi"><br><br>
+        <input type="text" id="lastname" placeholder="sukunimi"><br><br>
+        <input type="email" id="email" placeholder="Sähkoposti"><br><br>
+        <input type="number" id="age" placeholder="Ikä"><br><br>
+
+        <input type="password" id="newpassword" placeholder="salasana"><br><br>
+        <input type="password" id="confirmpassword" placeholder="Salasana uudellen"><br><br>
+
+        <h3>Kurssit</h3>
+
+        <input type="checkbox" id="proto">
+        <label>Ohjelmiston prototyyppi</label><br>
+
+        <input type="checkbox" id="tuotanto">
+        <label>Ohjelmiston tuotantoversio</label><br>
+
+        <input type="checkbox" id="kehitys">
+        <label>Kehitysympäristön käytttö</label><br>
+
+        <h3>Tenttipäivä</h3>
+
+        <input type="radio" name="tentti">
+        <label>26.4.2022</label><br>
+
+         <input type="radio" name="tentti">
+        <label>26.8.2022</label><br>
+
+
+         <input type="radio" name="tentti">
+        <label>18.12.2022</label><br>
+
+        <h3>Ohjelmointtikieli</h3>
+
+        <select id="language">
+        <option value="">Valitse kieli</option>
+        <option>javascript</option>
+        <option>C#</option>
+        <option>python</option>
+        </select><br><br>
+        <textarea id="feedback" placeholder="Vapaa sana"></textarea>
+
+        <button onclick="register()">Luo tunnus</button>
+
+        <p id="registermessage"></p>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

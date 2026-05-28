@@ -1,0 +1,97 @@
+<?php
+
+
+require_once "classes/Database.php";
+
+
+require_once "classes/User.php";
+
+
+$db = new Database();
+
+
+$conn = $db->connect();
+
+
+$user = new User($conn);
+
+
+$message = "";
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+
+    $username = $_POST["username"];
+
+
+    $password = $_POST["password"];
+
+
+    if ($user->register($username, $password)) {
+
+
+        header("Location: login.php");
+
+
+        exit();
+
+
+    } else {
+
+
+        $message = "Rekisteröinti epäonnistui";
+
+
+    }
+
+
+}
+
+
+?>
+
+
+<!DOCTYPE html>
+
+
+<html>
+
+
+<head>
+
+
+    <title>Rekisteröinti</title>
+
+
+</head>
+
+
+<body>
+
+
+<h2>Rekisteröinti</h2>
+
+
+<form method="POST">
+
+
+    <input type="text" name="username" placeholder="Käyttäjätunnus" required>
+
+
+    <br><br>
+
+
+    <input type="password" name="password" placeholder="Salasana" required>
+
+
+    <br><br>
+
+
+    <button type="submit">Rekisteröidy</bu
+</form>
+
+<p><?php echo $message; ?></p>
+
+</body>
+</html>
